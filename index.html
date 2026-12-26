@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="si" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi Trust Taxi &amp; Cab Service | Sri Lanka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+            },
+            amber: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Sinhala"', '"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Sticky Navbar -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-amber-500 text-navy-900 flex items-center justify-center shadow-md font-extrabold text-lg">
+          MT
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight text-white">Multi Trust</div>
+          <div class="text-[11px] sm:text-xs text-amber-400 font-medium">Taxi &amp; Cab Service</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-200">
+        <a href="#home" class="hover:text-amber-400 transition" data-i18n="nav_home">මුල් පිටුව</a>
+        <a href="#fleet" class="hover:text-amber-400 transition" data-i18n="nav_fleet">වාහන වර්ග</a>
+        <a href="#services" class="hover:text-amber-400 transition" data-i18n="nav_services">සේවාවන්</a>
+        <a href="#booking" class="hover:text-amber-400 transition" data-i18n="nav_book">වෙන්කරවා ගන්න</a>
+        <a href="#contact" class="hover:text-amber-400 transition" data-i18n="nav_contact">සම්බන්ධ වන්න</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 border border-white/15 text-xs font-semibold text-amber-400 transition">
+          English
+        </button>
+        <a href="tel:+94714274747" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-navy-900 font-bold text-xs sm:text-sm transition shadow">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+          <span class="hidden sm:inline" data-i18n="call_now">අමතන්න</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section & Online Booking Form -->
+  <section id="home" class="relative bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 text-white py-12 lg:py-20 overflow-hidden">
+    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#f59e0b 1px, transparent 1px); background-size: 28px 28px;"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-start">
+
+      <!-- Hero Copy -->
+      <div class="lg:col-span-6 lg:pt-8 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span data-i18n="hero_badge">දිවයින පුරා පැය 24 පුරා සේවාව</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="hero_title">
+          විශ්වාසනීය, ආරක්ෂිත සහ සාධාරණ ගාස්තු යටතේ ඕනෑම ගමනකට
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed" data-i18n="hero_desc">
+          Multi Trust Taxi &amp; Cab Service — කුඩා බජට් කාර් (Alto / Mini) සිට සැපපහසු Sedan, Van, Bus සහ භාණ්ඩ ප්‍රවාහන Lorry දක්වා දිවයිනේ ඕනෑම තැනකට වේගවත් සේවාවක්.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm">
+          <a href="tel:+94714274747" class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs text-slate-400" data-i18n="phone_label">දුරකථන / WhatsApp</div>
+              <div class="font-bold text-white">+94 71 427 4747</div>
+            </div>
+          </a>
+
+          <a href="mailto:hasithanet@gmail.com" class="flex items-center gap-3 p-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <div class="truncate">
+              <div class="text-xs text-slate-400" data-i18n="email_label">විද්‍යුත් තැපෑල</div>
+              <div class="font-bold text-white truncate">hasithanet@gmail.com</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Online Booking Card -->
+      <div id="booking" class="lg:col-span-6 bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-8 border border-slate-100">
+        <div class="mb-5">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900" data-i18n="form_title">ඔන්ලයින් වෙන්කරවා ගන්න</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1" data-i18n="form_subtitle">පහත විස්තර පුරවා WhatsApp හෝ Email හරහා ක්ෂණිකව booking එකක් යවන්න.</p>
+        </div>
+
+        <form id="bookingForm" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_pickup">ආරම්භක ස්ථානය (Pickup) *</label>
+              <input type="text" id="pickup" required placeholder="උදා: දෙහියෝවිට / කොළඹ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_dropoff">ගමනාන්තය (Drop-off) *</label>
+              <input type="text" id="dropoff" required placeholder="උදා: ගුවන්තොටුපළ / මහනුවර" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_date">දිනය *</label>
+              <input type="date" id="date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_time">වේලාව *</label>
+              <input type="time" id="time" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_vehicle">වාහන වර්ගය *</label>
+              <select id="vehicle" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm bg-white">
+                <option value="Budget Car (Alto / WagonR)">Budget Car (Alto / WagonR)</option>
+                <option value="Mini / Flex (Bajaj Mini)">Mini / Flex (Bajaj Mini)</option>
+                <option value="Comfort Sedan (Prius / Axio / Grace)">Comfort Sedan (Prius / Axio)</option>
+                <option value="Passenger Van (KDH Flat / High Roof)">Passenger Van (KDH)</option>
+                <option value="Tourist Bus (29 / 45 Seater)">Tourist Bus (29 / 45 Seater)</option>
+                <option value="Lorry / Cargo Transport">Lorry / Cargo Transport</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_trip_type">ගමන් වර්ගය</label>
+              <select id="tripType" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm bg-white">
+                <option value="One-Way" data-i18n="opt_oneway">එක් දිශාවට (One-Way)</option>
+                <option value="Round Trip" data-i18n="opt_round">යන්න සහ එන්න (Round Trip)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_name">ඔබගේ නම *</label>
+              <input type="text" id="custName" required placeholder="ඔබගේ නම ඇතුළත් කරන්න" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_phone">දුරකථන අංකය *</label>
+              <input type="tel" id="custPhone" required placeholder="07X XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lbl_notes">විශේෂ සටහන් (අත්‍යවශ්‍ය නොවේ)</label>
+            <textarea id="notes" rows="2" placeholder="මගීන් ගණන, බඩු බාහිරාදිය හෝ වෙනත් ඉල්ලීම්..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm resize-none"></textarea>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 pt-2">
+            <button type="button" onclick="submitBooking('whatsapp')" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition shadow-md">
+              <span data-i18n="btn_whatsapp">WhatsApp හරහා වෙන්කරන්න</span>
+            </button>
+            <button type="button" onclick="submitBooking('email')" class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition shadow-md">
+              <span data-i18n="btn_email">Email හරහා යවන්න</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Section -->
+  <section id="fleet" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-amber-600 font-bold text-xs uppercase tracking-wider" data-i18n="fleet_tag">අපගේ වාහන සංචිතය</span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2" data-i18n="fleet_title">ඔබගේ ගමනට ගැළපෙන වාහනය තෝරන්න</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🚗</div>
+          <h3 class="text-lg font-bold text-navy-900">Budget Car (Alto / WagonR)</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="car1_desc">අඩු වියදමින් කෙටි හා දිගු දුර ගමන් සඳහා වඩාත් සුදුසුයි. මගීන් 3–4 දෙනෙකුට.</p>
+        </div>
+        <button onclick="selectVehicle('Budget Car (Alto / WagonR)')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-navy-900 text-navy-900 font-bold text-sm transition" data-i18n="btn_select">තෝරාගෙන වෙන්කරන්න</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🚕</div>
+          <h3 class="text-lg font-bold text-navy-900">Mini / Flex (Bajaj Mini)</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="car2_desc">ඉතා සාධාරණ ගාස්තුවකට දෛනික ගමන් සඳහා පහසු කුඩා වාහන.</p>
+        </div>
+        <button onclick="selectVehicle('Mini / Flex (Bajaj Mini)')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-navy-900 text-navy-900 font-bold text-sm transition" data-i18n="btn_select">තෝරාගෙන වෙන්කරන්න</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🚘</div>
+          <h3 class="text-lg font-bold text-navy-900">Comfort Sedan</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="car3_desc">Prius / Axio / Grace — වායුසමනය කළ සැපපහසු ගමන් සහ ගුවන්තොටුපළ ගමන් සඳහා.</p>
+        </div>
+        <button onclick="selectVehicle('Comfort Sedan (Prius / Axio / Grace)')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-navy-900 text-navy-900 font-bold text-sm transition" data-i18n="btn_select">තෝරාගෙන වෙන්කරන්න</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🚐</div>
+          <h3 class="text-lg font-bold text-navy-900">Passenger Van (KDH)</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="car4_desc">Flat Roof / High Roof — පවුලේ විනෝද චාරිකා සහ කණ්ඩායම් ගමන් සඳහා.</p>
+        </div>
+        <button onclick="selectVehicle('Passenger Van (KDH Flat / High Roof)')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-navy-900 text-navy-900 font-bold text-sm transition" data-i18n="btn_select">තෝරාගෙන වෙන්කරන්න</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🚌</div>
+          <h3 class="text-lg font-bold text-navy-900">Tourist Bus (29 / 45 Seater)</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="car5_desc">විශාල කණ්ඩායම් චාරිකා, වන්දනා ගමන් සහ ආයතනික සේවා සඳහා.</p>
+        </div>
+        <button onclick="selectVehicle('Tourist Bus (29 / 45 Seater)')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-navy-900 text-navy-900 font-bold text-sm transition" data-i18n="btn_select">තෝරාගෙන වෙන්කරන්න</button>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-xl border border-slate-200 transition flex flex-col justify-between">
+        <div>
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🚚</div>
+          <h3 class="text-lg font-bold text-navy-900">Lorry / Cargo Transport</h3>
+          <p class="text-sm text-slate-600 mt-2" data-i18n="car6_desc">නිවාස මාරු කිරීම් සහ සියලුම භාණ්ඩ ප්‍රවාහන අවශ්‍යතා සඳහා.</p>
+        </div>
+        <button onclick="selectVehicle('Lorry / Cargo Transport')" class="mt-5 w-full py-2.5 rounded-xl bg-slate-100 hover:bg-amber-500 hover:text-navy-900 text-navy-900 font-bold text-sm transition" data-i18n="btn_select">තෝරාගෙන වෙන්කරන්න</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="bg-slate-100 py-16 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-amber-600 font-bold text-xs uppercase tracking-wider" data-i18n="srv_tag">අපව තෝරාගත යුත්තේ ඇයි?</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-2" data-i18n="srv_title">විශ්වාසනීය සහ ගුණාත්මක සේවාවක්</h2>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <div class="text-2xl mb-3">✈️</div>
+          <h3 class="font-bold text-navy-900" data-i18n="srv1_t">ගුවන්තොටුපළ ගමන්</h3>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="srv1_d">කටුනායක ගුවන්තොටුපළ (BIA) සඳහා වේලාවටම ප්‍රවාහන සේවා.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <div class="text-2xl mb-3">💍</div>
+          <h3 class="font-bold text-navy-900" data-i18n="srv2_t">මංගල හා විශේෂ අවස්ථා</h3>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="srv2_d">දිවයින පුරා මංගල උත්සව සහ විශේෂ උත්සව සඳහා වාහන.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <div class="text-2xl mb-3">💰</div>
+          <h3 class="font-bold text-navy-900" data-i18n="srv3_t">සාධාරණ ගාස්තු</h3>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="srv3_d">සැඟවුණු ගාස්තු නොමැතිව විනිවිද පෙනෙන සහ දැරිය හැකි මිල ගණන්.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+          <div class="text-2xl mb-3">🕒</div>
+          <h3 class="font-bold text-navy-900" data-i18n="srv4_t">පැය 24 පුරා සේවාව</h3>
+          <p class="text-sm text-slate-600 mt-1" data-i18n="srv4_d">දිවා රාත්‍රී ඕනෑම වේලාවක ඉක්මන් පාරිභෝගික සහාය.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-navy-900 text-slate-300 py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="text-xl font-extrabold text-white">Multi Trust <span class="text-amber-400">Taxi &amp; Cab Service</span></div>
+        <p class="text-sm text-slate-400 mt-2" data-i18n="footer_desc">දිවයින පුරා ආරක්ෂිත, වේගවත් සහ විශ්වාසනීය ප්‍රවාහන සේවාව.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3" data-i18n="footer_contact">සම්බන්ධ වන්න</h4>
+        <ul class="space-y-2 text-sm">
+          <li>📞 <a href="tel:+94714274747" class="hover:text-amber-400">+94 71 427 4747</a></li>
+          <li>✉️ <a href="mailto:hasithanet@gmail.com" class="hover:text-amber-400">hasithanet@gmail.com</a></li>
+          <li>📍 <span data-i18n="footer_area">දිවයින පුරා සේවාව (Sri Lanka)</span></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-bold mb-3" data-i18n="footer_links">ඉක්මන් සබැඳි</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#home" class="hover:text-amber-400" data-i18n="nav_home">මුල් පිටුව</a></li>
+          <li><a href="#fleet" class="hover:text-amber-400" data-i18n="nav_fleet">වාහන වර්ග</a></li>
+          <li><a href="#booking" class="hover:text-amber-400" data-i18n="nav_book">වෙන්කරවා ගන්න</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-white/10 text-center text-xs text-slate-500">
+      © 2026 Multi Trust Taxi &amp; Cab Service. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/94714274747" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-2xl flex items-center justify-center transition transform hover:scale-105">
+    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.23-1.63a11.9 11.9 0 005.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zM12.07 21.84h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.7.97.99-3.6-.23-.37a9.86 9.86 0 01-1.51-5.29c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 012.9 7c0 5.45-4.44 9.87-9.95 9.87zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- Booking Confirmation Modal -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-navy-900" data-i18n="modal_title">වෙන්කිරීමේ සාරාංශය</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 font-bold text-xl">&times;</button>
+      </div>
+      <pre id="bookingSummaryText" class="bg-slate-100 p-4 rounded-xl text-xs text-slate-800 whitespace-pre-wrap font-sans border border-slate-200"></pre>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="copySummary()" class="py-2.5 px-4 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-xs transition" data-i18n="btn_copy">පිටපත් කරන්න (Copy)</button>
+        <a id="modalActionLink" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-center transition" data-i18n="btn_open_app">දැන් යවන්න</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      si: {
+        nav_home: 'මුල් පිටුව', nav_fleet: 'වාහන වර්ග', nav_services: 'සේවාවන්', nav_book: 'වෙන්කරවා ගන්න', nav_contact: 'සම්බන්ධ වන්න',
+        call_now: 'අමතන්න',
+        hero_badge: 'දිවයින පුරා පැය 24 පුරා සේවාව',
+        hero_title: 'විශ්වාසනීය, ආරක්ෂිත සහ සාධාරණ ගාස්තු යටතේ ඕනෑම ගමනකට',
+        hero_desc: 'Multi Trust Taxi & Cab Service — කුඩා බජට් කාර් (Alto / Mini) සිට සැපපහසු Sedan, Van, Bus සහ භාණ්ඩ ප්‍රවාහන Lorry දක්වා දිවයිනේ ඕනෑම තැනකට වේගවත් සේවාවක්.',
+        phone_label: 'දුරකථන / WhatsApp', email_label: 'විද්‍යුත් තැපෑල',
+        form_title: 'ඔන්ලයින් වෙන්කරවා ගන්න', form_subtitle: 'පහත විස්තර පුරවා WhatsApp හෝ Email හරහා ක්ෂණිකව booking එකක් යවන්න.',
+        lbl_pickup: 'ආරම්භක ස්ථානය (Pickup) *', lbl_dropoff: 'ගමනාන්තය (Drop-off) *',
+        lbl_date: 'දිනය *', lbl_time: 'වේලාව *', lbl_vehicle: 'වාහන වර්ගය *', lbl_trip_type: 'ගමන් වර්ගය',
+        opt_oneway: 'එක් දිශාවට (One-Way)', opt_round: 'යන්න සහ එන්න (Round Trip)',
+        lbl_name: 'ඔබගේ නම *', lbl_phone: 'දුරකථන අංකය *', lbl_notes: 'විශේෂ සටහන් (අත්‍යවශ්‍ය නොවේ)',
+        btn_whatsapp: 'WhatsApp හරහා වෙන්කරන්න', btn_email: 'Email හරහා යවන්න',
+        fleet_tag: 'අපගේ වාහන සංචිතය', fleet_title: 'ඔබගේ ගමනට ගැළපෙන වාහනය තෝරන්න', btn_select: 'තෝරාගෙන වෙන්කරන්න',
+        car1_desc: 'අඩු වියදමින් කෙටි හා දිගු දුර ගමන් සඳහා වඩාත් සුදුසුයි. මගීන් 3–4 දෙනෙකුට.',
+        car2_desc: 'ඉතා සාධාරණ ගාස්තුවකට දෛනික ගමන් සඳහා පහසු කුඩා වාහන.',
+        car3_desc: 'Prius / Axio / Grace — වායුසමනය කළ සැපපහසු ගමන් සහ ගුවන්තොටුපළ ගමන් සඳහා.',
+        car4_desc: 'Flat Roof / High Roof — පවුලේ විනෝද චාරිකා සහ කණ්ඩායම් ගමන් සඳහා.',
+        car5_desc: 'විශාල කණ්ඩායම් චාරිකා, වන්දනා ගමන් සහ ආයතනික සේවා සඳහා.',
+        car6_desc: 'නිවාස මාරු කිරීම් සහ සියලුම භාණ්ඩ ප්‍රවාහන අවශ්‍යතා සඳහා.',
+        srv_tag: 'අපව තෝරාගත යුත්තේ ඇයි?', srv_title: 'විශ්වාසනීය සහ ගුණාත්මක සේවාවක්',
+        srv1_t: 'ගුවන්තොටුපළ ගමන්', srv1_d: 'කටුනායක ගුවන්තොටුපළ (BIA) සඳහා වේලාවටම ප්‍රවාහන සේවා.',
+        srv2_t: 'මංගල හා විශේෂ අවස්ථා', srv2_d: 'දිවයින පුරා මංගල උත්සව සහ විශේෂ උත්සව සඳහා වාහන.',
+        srv3_t: 'සාධාරණ ගාස්තු', srv3_d: 'සැඟවුණු ගාස්තු නොමැතිව විනිවිද පෙනෙන සහ දැරිය හැකි මිල ගණන්.',
+        srv4_t: 'පැය 24 පුරා සේවාව', srv4_d: 'දිවා රාත්‍රී ඕනෑම වේලාවක ඉක්මන් පාරිභෝගික සහාය.',
+        footer_desc: 'දිවයින පුරා ආරක්ෂිත, වේගවත් සහ විශ්වාසනීය ප්‍රවාහන සේවාව.',
+        footer_contact: 'සම්බන්ධ වන්න', footer_area: 'දිවයින පුරා සේවාව (Sri Lanka)', footer_links: 'ඉක්මන් සබැඳි',
+        modal_title: 'වෙන්කිරීමේ සාරාංශය', btn_copy: 'පිටපත් කරන්න (Copy)', btn_open_app: 'දැන් යවන්න'
+      },
+      en: {
+        nav_home: 'Home', nav_fleet: 'Vehicles', nav_services: 'Services', nav_book: 'Book Now', nav_contact: 'Contact',
+        call_now: 'Call Now',
+        hero_badge: '24/7 Island-wide Service in Sri Lanka',
+        hero_title: 'Safe, Reliable & Affordable Rides Anywhere in Sri Lanka',
+        hero_desc: 'Multi Trust Taxi & Cab Service — From budget cars (Alto / Mini) to comfortable Sedans, Vans, Buses, and Cargo Lorries, available 24/7 island-wide.',
+        phone_label: 'Phone / WhatsApp', email_label: 'Email Address',
+        form_title: 'Book Your Ride Online', form_subtitle: 'Fill in the details below to send your booking instantly via WhatsApp or Email.',
+        lbl_pickup: 'Pickup Location *', lbl_dropoff: 'Drop-off Location *',
+        lbl_date: 'Date *', lbl_time: 'Time *', lbl_vehicle: 'Vehicle Category *', lbl_trip_type: 'Trip Type',
+        opt_oneway: 'One-Way Trip', opt_round: 'Round Trip',
+        lbl_name: 'Your Name *', lbl_phone: 'Phone Number *', lbl_notes: 'Special Notes (Optional)',
+        btn_whatsapp: 'Book via WhatsApp', btn_email: 'Send via Email',
+        fleet_tag: 'Our Fleet', fleet_title: 'Choose the Right Vehicle for Your Trip', btn_select: 'Select & Book',
+        car1_desc: 'Ideal for economical city and long-distance rides for 3–4 passengers.',
+        car2_desc: 'Compact and budget-friendly rides for everyday travel.',
+        car3_desc: 'Prius / Axio / Grace — Air-conditioned comfort for airport transfers and business trips.',
+        car4_desc: 'Flat Roof / High Roof — Spacious vans for family outings and tours.',
+        car5_desc: 'Large group excursions, pilgrimages, and corporate transport.',
+        car6_desc: 'Reliable cargo transport and house-moving services.',
+        srv_tag: 'Why Choose Us?', srv_title: 'Trusted & Quality Service',
+        srv1_t: 'Airport Transfers', srv1_d: 'Punctual pickup and drop-off for Bandaranaike International Airport (BIA).',
+        srv2_t: 'Weddings & Events', srv2_d: 'Island-wide vehicles for weddings, functions, and special occasions.',
+        srv3_t: 'Transparent Rates', srv3_d: 'Affordable, honest pricing with zero hidden charges.',
+        srv4_t: '24/7 Support', srv4_d: 'Fast customer assistance day and night across Sri Lanka.',
+        footer_desc: 'Safe, fast, and reliable island-wide taxi & cab service.',
+        footer_contact: 'Contact Us', footer_area: 'Island-wide Service (Sri Lanka)', footer_links: 'Quick Links',
+        modal_title: 'Booking Summary', btn_copy: 'Copy Message', btn_open_app: 'Send Now'
+      }
+    };
+
+    let currentLang = 'si';
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'si' ? 'en' : 'si';
+      document.getElementById('langToggle').innerText = currentLang === 'si' ? 'English' : 'සිංහල';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.innerText = translations[currentLang][key];
+        }
+      });
+    }
+
+    function selectVehicle(vehicleName) {
+      document.getElementById('vehicle').value = vehicleName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function submitBooking(channel) {
+      const form = document.getElementById('bookingForm');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const pickup = document.getElementById('pickup').value.trim();
+      const dropoff = document.getElementById('dropoff').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const vehicle = document.getElementById('vehicle').value;
+      const tripType = document.getElementById('tripType').value;
+      const custName = document.getElementById('custName').value.trim();
+      const custPhone = document.getElementById('custPhone').value.trim();
+      const notes = document.getElementById('notes').value.trim();
+
+      const msg = [
+        '🚕 *Multi Trust Taxi & Cab Service - New Booking*',
+        `• Name: ${custName}`,
+        `• Phone: ${custPhone}`,
+        `• Pickup: ${pickup}`,
+        `• Drop-off: ${dropoff}`,
+        `• Date & Time: ${date} at ${time}`,
+        `• Vehicle: ${vehicle}`,
+        `• Trip Type: ${tripType}`,
+        notes ? `• Notes: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      const encodedMsg = encodeURIComponent(msg);
+      const targetUrl = channel === 'whatsapp'
+        ? `https://wa.me/94714274747?text=${encodedMsg}`
+        : `mailto:hasithanet@gmail.com?subject=${encodeURIComponent('New Taxi Booking - ' + custName)}&body=${encodedMsg}`;
+
+      document.getElementById('bookingSummaryText').innerText = msg;
+      const actionLink = document.getElementById('modalActionLink');
+      actionLink.href = targetUrl;
+      document.getElementById('confirmModal').classList.remove('hidden');
+      document.getElementById('confirmModal').classList.add('flex');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      document.getElementById('confirmModal').classList.remove('flex');
+    }
+
+    function copySummary() {
+      const text = document.getElementById('bookingSummaryText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert(currentLang === 'si' ? 'විස්තර පිටපත් කරන ලදී!' : 'Booking summary copied!');
+      });
+    }
+  </script>
+</body>
+</html>
