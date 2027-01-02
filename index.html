@@ -562,6 +562,7 @@
         let coords = { pickup: null, dropoff: null };
         let currentDistanceKm = null;
         let currentEstimateText = '';
+        let pickupIsKegalle = false;
 
         // Leaflet Map Variables
         let map = null;
@@ -569,12 +570,33 @@
         let activeMapField = 'pickup';
         let tempLatLng = null;
         let tempAddress = '';
+        let tempIsKegalle = false;
 
         // Rate card (LKR per km)
         const RATES = {
             'Alto / BAW-E7 / Micro panda': { oneway: 106, roundtrip: 95 },
             'WagonR (AC)': { oneway: 123, roundtrip: 110 }
         };
+
+        const KEGALLE_ONEWAY_SURCHARGE = 20;
+
+        // කෑගල්ල දිස්ත්‍රික්කයේ ප්‍රධාන නගර (අතින් type කළ විට හඳුනා ගැනීමට)
+        const KEGALLE_KEYWORDS = [
+            'kegalle', 'dehiowita', 'dehiovita', 'kahanavita', 'yatiyantota',
+            'ruwanwella', 'deraniyagala', 'kitulgala', 'mawanella', 'rambukkana',
+            'warakapola', 'galigamuwa', 'aranayake', 'bulathkohupitiya',
+            'කෑගල්ල', 'දෙහිඕවිට', 'දෙහියෝවිට', 'කහනාවිට', 'යටියන්තොට',
+            'රුවන්වැල්ල', 'දැරණියගල', 'කිතුල්ගල', 'මාවනැල්ල', 'රඹුක්කන',
+            'වරකාපොල', 'ගලිගමුව', 'අරණායක', 'බුලත්කොහුපිටිය'
+        ];
+
+        function isKegallePickup() {
+            if (coords.pickup && pickupIsKegalle) {
+                return true;
+            }
+            const pickupText = (document.getElementById('pickup').value || '').toLowerCase();
+            return KEGALLE_KEYWORDS.some(keyword => pickupText.includes(keyword));
+        }
 
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'si' : 'en';
@@ -654,9 +676,16 @@
                 const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
                 const data = await res.json();
                 tempAddress = data.display_name ? data.display_name.split(',').slice(0, 3).join(',') : `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                
+                // දිස්ත්‍රික්කය කෑගල්ල දැයි පරීක්ෂා කිරීම
+                const fullAddress = (data.display_name || '').toLowerCase();
+                const districtInfo = (data.address && (data.address.state_district || data.address.county || '')).toLowerCase();
+                tempIsKegalle = fullAddress.includes('kegalle') || districtInfo.includes('kegalle') || fullAddress.includes('කෑගල්ල');
+
                 preview.textContent = `Selected: ${tempAddress}`;
             } catch {
                 tempAddress = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                tempIsKegalle = false;
                 preview.textContent = `Selected: ${tempAddress}`;
             }
         }
@@ -686,6 +715,9 @@
                 return;
             }
             coords[activeMapField] = tempLatLng;
+            if (activeMapField === 'pickup') {
+                pickupIsKegalle = tempIsKegalle;
+            }
             document.getElementById(activeMapField).value = tempAddress || `${tempLatLng.lat.toFixed(4)}, ${tempLatLng.lng.toFixed(4)}`;
             closeMapModal();
             await updateRouteDistance();
@@ -719,11 +751,14 @@
             const vehicle = document.getElementById('vehicle').value;
             const rateObj = RATES[vehicle];
 
+            const applyKegalleSurcharge = (tripType === 'oneway' && isKegallePickup());
+
             if (!currentDistanceKm) {
                 if (rateObj) {
-                    const rate = rateObj[tripType];
+                    const rate = rateObj[tripType] + (applyKegalleSurcharge ? KEGALLE_ONEWAY_SURCHARGE : 0);
+                    const surchargeNote = applyKegalleSurcharge ? ' <span class="font-semibold text-amber-900">(Kegalle District One-Way Rate)</span>' : '';
                     box.className = "rounded-xl p-3 border bg-amber-50 border-amber-200 text-xs text-amber-800";
-                    box.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Rate: <strong>Rs. ${rate}/km</strong> (${tripType === 'oneway' ? 'One Way' : 'Round Trip'}). Pin both locations on the map (<i class="fa-solid fa-map-location-dot"></i>) for instant fare estimate.`;
+                    box.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Rate: <strong>Rs. ${rate}/km</strong> (${tripType === 'oneway' ? 'One Way' : 'Round Trip'})${surchargeNote}. Pin both locations on the map (<i class="fa-solid fa-map-location-dot"></i>) for instant fare estimate.`;
                     box.classList.remove('hidden');
                 } else {
                     box.className = "rounded-xl p-3 border bg-slate-100 border-slate-200 text-xs text-slate-600";
@@ -735,10 +770,11 @@
             }
 
             if (rateObj) {
-                const rate = rateObj[tripType];
+                const rate = rateObj[tripType] + (applyKegalleSurcharge ? KEGALLE_ONEWAY_SURCHARGE : 0);
                 const totalDistance = tripType === 'roundtrip' ? currentDistanceKm * 2 : currentDistanceKm;
                 const estimatedFare = Math.round(totalDistance * rate);
-                currentEstimateText = `Rs. ${estimatedFare.toLocaleString()} (${totalDistance.toFixed(1)} km @ Rs.${rate}/km)`;
+                const kegalleLabel = applyKegalleSurcharge ? ' - Kegalle District One-Way' : '';
+                currentEstimateText = `Rs. ${estimatedFare.toLocaleString()} (${totalDistance.toFixed(1)} km @ Rs.${rate}/km${kegalleLabel})`;
 
                 box.className = "rounded-xl p-3.5 border bg-emerald-50 border-emerald-200 text-emerald-900";
                 box.innerHTML = `
@@ -746,6 +782,7 @@
                         <div>
                             <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">${tripType === 'oneway' ? 'One Way' : 'Round Trip'} Estimate</div>
                             <div class="text-xs text-emerald-800 mt-0.5">Distance: <strong>${totalDistance.toFixed(1)} km</strong> (Rs. ${rate}/km)</div>
+                            ${applyKegalleSurcharge ? '<div class="text-[10px] font-semibold text-emerald-700 mt-0.5">*Includes Kegalle District one-way rate (+Rs. 20/km)</div>' : ''}
                         </div>
                         <div class="text-right">
                             <div class="text-lg sm:text-xl font-extrabold text-emerald-700">Rs. ${estimatedFare.toLocaleString()}</div>
@@ -791,6 +828,7 @@
         // Reset stale map coordinates when inputs are edited manually
         document.getElementById('pickup').addEventListener('input', () => {
             coords.pickup = null;
+            pickupIsKegalle = false;
             currentDistanceKm = null;
             calculateEstimate();
         });
