@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-<head><meta name="google-site-verification" content="p1zITbq2M7vP9Etc6wojQAfxY3-b1JRjBLBQYsVo-hQ" />
+<head>
+    <meta name="google-site-verification" content="p1zITbq2M7vP9Etc6wojQAfxY3-b1JRjBLBQYsVo-hQ" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multi Trust Taxi & Cab Service | Island-Wide Taxi Service Sri Lanka</title>
@@ -12,6 +13,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS for Free Interactive Map Picker -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     
     <script>
         tailwind.config = {
@@ -54,6 +57,12 @@
         }
         .animate-soft-pulse {
             animation: soft-pulse 2.5s infinite ease-in-out;
+        }
+        #map {
+            height: 360px;
+            width: 100%;
+            border-radius: 0.75rem;
+            z-index: 10;
         }
     </style>
 </head>
@@ -99,12 +108,12 @@
     </header>
 
     <!-- ==================== HERO SECTION & INSTANT BOOKING ==================== -->
-    <section id="booking" class="hero-bg relative text-white py-12 sm:py-16 lg:py-24 overflow-hidden">
+    <section id="booking" class="hero-bg relative text-white py-12 sm:py-16 lg:py-20 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 
                 <!-- Left Column: Hero Text -->
-                <div class="lg:col-span-7 space-y-6">
+                <div class="lg:col-span-6 space-y-6">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-taxi-500/20 border border-taxi-400/40 text-taxi-300 text-xs sm:text-sm font-semibold">
                         <i class="fa-solid fa-clock"></i>
                         <span data-en="24/7 Reliable Service • Airport & Island-Wide" data-si="පැය 24 පුරා විශ්වාසනීය සේවාව • දිවයින පුරා">24/7 Reliable Service • Airport & Island-Wide</span>
@@ -146,62 +155,102 @@
                 </div>
 
                 <!-- Right Column: Instant Booking Card -->
-                <div class="lg:col-span-5">
-                    <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-6 sm:p-7 border border-slate-200">
-                        <div class="flex items-center justify-between mb-5">
+                <div class="lg:col-span-6">
+                    <div class="bg-white text-slate-900 rounded-2xl shadow-2xl p-5 sm:p-7 border border-slate-200">
+                        <div class="flex items-center justify-between mb-4">
                             <div>
                                 <h2 class="text-xl font-extrabold text-navy-900" data-en="Instant Cab Booking" data-si="ක්ෂණිකව වාහනයක් වෙන්කරන්න">Instant Cab Booking</h2>
-                                <p class="text-xs text-slate-500 mt-0.5" data-en="Get a quick quote via WhatsApp • ක්ෂණිකව WhatsApp හරහා" data-si="ක්ෂණිකව WhatsApp හරහා මිල ගණන් දැනගන්න">Get a quick quote via WhatsApp • ක්ෂණිකව WhatsApp හරහා</p>
+                                <p class="text-xs text-slate-500 mt-0.5" data-en="Pin locations on map for instant Alto / WagonR fare" data-si="සිතියමේ ස්ථාන ලකුණු කර ක්ෂණික ගාස්තුව බලන්න">Pin locations on map for instant Alto / WagonR fare</p>
                             </div>
                             <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                                 <i class="fa-brands fa-whatsapp text-2xl"></i>
                             </div>
                         </div>
 
-                        <form id="bookingForm" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <form id="bookingForm" class="space-y-3.5">
+                            <!-- 1. Trip Type Toggle (One Way / Round Trip) -->
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5" data-en="Trip Type *" data-si="ගමන් ක්‍රමය *">Trip Type *</label>
+                                <div class="grid grid-cols-2 gap-2.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+                                    <button type="button" id="btnOneWay" onclick="setTripType('oneway')" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-navy-900 text-taxi-400 shadow-sm">
+                                        <i class="fa-solid fa-arrow-right"></i>
+                                        <span data-en="One Way" data-si="එක් දිශාවකට">One Way</span>
+                                    </button>
+                                    <button type="button" id="btnRoundTrip" onclick="setTripType('roundtrip')" class="py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white">
+                                        <i class="fa-solid fa-repeat"></i>
+                                        <span data-en="Round Trip" data-si="ගොස් නැවත පැමිණීම">Round Trip</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- 2. Pick-up & Drop-off with Map Picker -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Pick-up Location *" data-si="පිටත්වන ස්ථානය *">Pick-up Location *</label>
-                                    <div class="relative">
-                                        <i class="fa-solid fa-location-dot absolute left-3 top-3 text-taxi-600 text-sm"></i>
-                                        <input type="text" id="pickup" required placeholder="e.g., Dehiowita / Colombo" class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 focus:border-taxi-500 outline-none transition">
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="relative flex-1">
+                                            <i class="fa-solid fa-location-dot absolute left-3 top-3 text-taxi-600 text-sm"></i>
+                                            <input type="text" id="pickup" required placeholder="e.g., Dehiowita" class="w-full pl-8 pr-2 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition">
+                                        </div>
+                                        <button type="button" onclick="openMapModal('pickup')" title="Pin on Map" class="px-3 py-2.5 bg-navy-900 hover:bg-navy-800 text-taxi-400 rounded-xl text-sm transition shrink-0">
+                                            <i class="fa-solid fa-map-location-dot"></i>
+                                        </button>
                                     </div>
                                 </div>
                                 <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Drop-off Location *" data-si="ගමනාන්තය *">Drop-off Location *</label>
-                                    <div class="relative">
-                                        <i class="fa-solid fa-flag-checkered absolute left-3 top-3 text-navy-900 text-sm"></i>
-                                        <input type="text" id="dropoff" required placeholder="e.g., BIA Airport / Kandy" class="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 focus:border-taxi-500 outline-none transition">
+                                    <div class="flex items-center gap-1.5">
+                                        <div class="relative flex-1">
+                                            <i class="fa-solid fa-flag-checkered absolute left-3 top-3 text-navy-900 text-sm"></i>
+                                            <input type="text" id="dropoff" required placeholder="e.g., Colombo / BIA" class="w-full pl-8 pr-2 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition">
+                                        </div>
+                                        <button type="button" onclick="openMapModal('dropoff')" title="Pin on Map" class="px-3 py-2.5 bg-navy-900 hover:bg-navy-800 text-taxi-400 rounded-xl text-sm transition shrink-0">
+                                            <i class="fa-solid fa-map-location-dot"></i>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
 
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Date & Time *" data-si="දිනය සහ වේලාව *">Date &amp; Time *</label>
-                                <input type="datetime-local" id="datetime" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 focus:border-taxi-500 outline-none transition">
-                            </div>
-
+                            <!-- Vehicle Type -->
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Vehicle Type *" data-si="වාහන වර්ගය *">Vehicle Type *</label>
-                                <select id="vehicle" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 focus:border-taxi-500 outline-none transition font-medium">
+                                <select id="vehicle" required onchange="calculateEstimate()" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition font-medium">
                                     <option value="Alto / BAW-E7 / Micro panda">Alto / BAW-E7 / Micro panda (3 Passengers)</option>
                                     <option value="WagonR (AC)">WagonR (AC - 4 Passengers)</option>
                                     <option value="Mini Van (AC)">Mini Van - Nissan NV100 Clipper / Every (4-6 Passengers)</option>
-                                    <option value="Sedan Car (AC)" selected>Sedan Car (AC - 4 Passengers)</option>
+                                    <option value="Sedan Car (AC)">Sedan Car (AC - 4 Passengers)</option>
                                     <option value="Van (KDH / High Roof)">Van - KDH Flat/High Roof (9-14 Passengers)</option>
                                     <option value="Bus (AC / Non-AC)">Bus - AC / Non-AC (25-54 Passengers)</option>
                                     <option value="Lorry (Goods Transport)">Lorry - Goods Transport</option>
                                 </select>
                             </div>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Passengers" data-si="මගීන් ගණන">Passengers</label>
-                                    <input type="number" id="passengers" min="1" max="60" value="4" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 focus:border-taxi-500 outline-none transition">
+                            <!-- 3. Live Fare Estimator Box -->
+                            <div id="estimateBox" class="hidden rounded-xl p-3.5 border transition-all">
+                                <!-- Dynamic Content Filled by JS -->
+                            </div>
+
+                            <!-- Date/Time & Passengers/Phone -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div class="sm:col-span-2">
+                                    <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Date & Time *" data-si="දිනය සහ වේලාව *">Date &amp; Time *</label>
+                                    <input type="datetime-local" id="datetime" required class="w-full px-3 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition">
                                 </div>
                                 <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Passengers" data-si="මගීන් ගණන">Passengers</label>
+                                    <input type="number" id="passengers" min="1" max="60" value="3" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
                                     <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Your Phone Number *" data-si="දුරකථන අංකය *">Your Phone Number *</label>
-                                    <input type="tel" id="phone" required placeholder="076 599 4747" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 focus:border-taxi-500 outline-none transition">
+                                    <input type="tel" id="phone" required placeholder="076 599 4747" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition">
+                                </div>
+                                <!-- 4. Additional Notes -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1" data-en="Additional Note (Optional)" data-si="අමතර සටහන් (අත්‍යවශ්‍ය නොවේ)">Additional Note (Optional)</label>
+                                    <input type="text" id="notes" placeholder="e.g., Baby seat, waiting time..." class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none transition">
                                 </div>
                             </div>
 
@@ -215,6 +264,33 @@
             </div>
         </div>
     </section>
+
+    <!-- ==================== MAP PICKER MODAL ==================== -->
+    <div id="mapModal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden border border-slate-200">
+            <div class="flex items-center justify-between px-5 py-3.5 bg-navy-900 text-white">
+                <h3 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                    <i class="fa-solid fa-location-crosshairs text-taxi-400"></i>
+                    <span id="mapModalTitle">Select Location on Map</span>
+                </h3>
+                <button type="button" onclick="closeMapModal()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+            </div>
+            <div class="p-4 space-y-3">
+                <div class="flex gap-2">
+                    <input type="text" id="mapSearchInput" placeholder="Search town or address in Sri Lanka..." class="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-taxi-500 outline-none">
+                    <button type="button" onclick="searchMapLocation()" class="px-4 py-2 bg-navy-900 hover:bg-navy-800 text-white rounded-xl text-sm font-semibold">Search</button>
+                </div>
+                <div id="map"></div>
+                <p id="selectedAddressPreview" class="text-xs text-slate-600 bg-slate-100 p-2.5 rounded-lg border border-slate-200">
+                    Click anywhere on the map to pin your exact location.
+                </p>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeMapModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50">Cancel</button>
+                    <button type="button" onclick="confirmMapLocation()" class="px-5 py-2 rounded-xl bg-taxi-500 hover:bg-taxi-400 text-navy-950 text-sm font-bold shadow-sm">Confirm Location</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- ==================== VEHICLE FLEET SHOWCASE ==================== -->
     <section id="fleet" class="py-16 sm:py-20 bg-white">
@@ -230,7 +306,7 @@
                 <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
                     <div class="h-44 bg-navy-900 relative overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=Mini+Car+(Alto)'" alt="Mini Car" class="w-full h-full object-cover">
-                        <span class="absolute top-3 right-3 bg-taxi-500 text-navy-950 text-xs font-bold px-2.5 py-1 rounded-full">Budget</span>
+                        <span class="absolute top-3 right-3 bg-taxi-500 text-navy-950 text-xs font-bold px-2.5 py-1 rounded-full">Rs. 95-106 / km</span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col">
                         <h3 class="text-lg font-extrabold text-navy-900">Mini Car (Alto / BAW-E7 / Micro panda)</h3>
@@ -248,7 +324,7 @@
                 <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
                     <div class="h-44 bg-navy-900 relative overflow-hidden">
                         <img src="https://luxuryx.lk/storage/product/234.webp" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=Suzuki+WagonR'" alt="Suzuki Wagon R Custom Z" class="w-full h-full object-cover object-center scale-105">
-                        <span class="absolute top-3 right-3 bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Custom Z / A/C</span>
+                        <span class="absolute top-3 right-3 bg-sky-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Rs. 110-123 / km</span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col">
                         <h3 class="text-lg font-extrabold text-navy-900">WagonR</h3>
@@ -262,15 +338,10 @@
                     </div>
                 </div>
 
-                <!-- Card 3: Mini Van (Nissan NV100 Clipper - Direct Real Photo) -->
+                <!-- Card 3: Mini Van -->
                 <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
                     <div class="h-44 bg-white relative overflow-hidden">
-                        <img
-                            src="https://wieck-nissanao-production.s3.amazonaws.com/photos/5256280d7d4a84eea0535297b9ce25758e05dce8/preview-768x432.jpg"
-                            onerror="this.onerror=null; this.src='images/nissan-nv100-clipper.jpg';"
-                            alt="Nissan NV100 Clipper Mini Van"
-                            class="w-full h-full object-cover object-center"
-                        >
+                        <img src="https://wieck-nissanao-production.s3.amazonaws.com/photos/5256280d7d4a84eea0535297b9ce25758e05dce8/preview-768x432.jpg" onerror="this.onerror=null; this.src='images/nissan-nv100-clipper.jpg';" alt="Nissan NV100 Clipper Mini Van" class="w-full h-full object-cover object-center">
                         <span class="absolute top-3 right-3 bg-indigo-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">Mini Van</span>
                     </div>
                     <div class="p-5 flex-1 flex flex-col">
@@ -285,7 +356,7 @@
                     </div>
                 </div>
 
-                <!-- Card 4: Standard Sedan Car -->
+                <!-- Card 4: Sedan -->
                 <div class="bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
                     <div class="h-44 bg-navy-900 relative overflow-hidden">
                         <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" onerror="this.src='https://placehold.co/600x400/0f172a/fbbf24?text=Sedan+Car'" alt="Sedan Car" class="w-full h-full object-cover">
@@ -471,19 +542,39 @@
                 </div>
             </div>
             <div class="pt-6 text-center text-xs text-slate-500">
-                &copy; 2026 Multi Trust Taxi &amp; Cab Service. All rights reserved.
+                &copy; 2027 Multi Trust Taxi &amp; Cab Service. All rights reserved.
             </div>
         </div>
     </footer>
 
     <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/94765994747?text=Hello%20Multi%20Trust%20Taxi%2C%20I%20would%20like%20to%20book%20a%20ride." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Booking" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl animate-soft-pulse transition">
+    <a href="https://wa.me/94765994747?text=Hello%20Multi%20Trust%20Taxi%2C%20I%20would%20like%20to%20book%20a%20ride." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Booking" class="fixed bottom-5 right-5 z-40 w-14 h-14 bg-emerald-500 hover:bg-emerald-400 text-white rounded-full shadow-2xl flex items-center justify-center text-3xl animate-soft-pulse transition">
         <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <!-- ==================== SCRIPTS ==================== -->
     <script>
         let currentLang = 'en';
+        let tripType = 'oneway'; // 'oneway' | 'roundtrip'
+        let coords = { pickup: null, dropoff: null };
+        let currentDistanceKm = null;
+        let currentEstimateText = '';
+
+        // Leaflet Map Variables
+        let map = null;
+        let marker = null;
+        let activeMapField = 'pickup';
+        let tempLatLng = null;
+        let tempAddress = '';
+
+        // Rate card (LKR per km)
+        const RATES = {
+            'Alto / BAW-E7 / Micro panda': { oneway: 106, roundtrip: 95 },
+            'WagonR (AC)': { oneway: 123, roundtrip: 110 }
+        };
 
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'si' : 'en';
@@ -491,14 +582,188 @@
             document.querySelectorAll('[data-en][data-si]').forEach(el => {
                 el.textContent = el.getAttribute(`data-${currentLang}`);
             });
+            calculateEstimate();
+        }
+
+        function setTripType(type) {
+            tripType = type;
+            const btnOne = document.getElementById('btnOneWay');
+            const btnRound = document.getElementById('btnRoundTrip');
+            if (type === 'oneway') {
+                btnOne.className = "py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-navy-900 text-taxi-400 shadow-sm";
+                btnRound.className = "py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white";
+            } else {
+                btnRound.className = "py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-navy-900 text-taxi-400 shadow-sm";
+                btnOne.className = "py-2 rounded-lg text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white";
+            }
+            calculateEstimate();
         }
 
         function selectVehicle(vehicleName) {
-            const select = document.getElementById('vehicle');
-            select.value = vehicleName;
+            document.getElementById('vehicle').value = vehicleName;
+            calculateEstimate();
             document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
         }
 
+        // ==================== MAP PICKER FUNCTIONS ====================
+        function openMapModal(field) {
+            activeMapField = field;
+            document.getElementById('mapModalTitle').textContent = field === 'pickup' 
+                ? (currentLang === 'si' ? 'පිටත්වන ස්ථානය සිතියමේ ලකුණු කරන්න' : 'Pin Pick-up Location on Map')
+                : (currentLang === 'si' ? 'ගමනාන්තය සිතියමේ ලකුණු කරන්න' : 'Pin Drop-off Location on Map');
+            document.getElementById('mapModal').classList.remove('hidden');
+
+            setTimeout(() => {
+                if (!map) {
+                    map = L.map('map').setView([6.9522, 80.2640], 11); // Dehiowita Center
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        attribution: '&copy; OpenStreetMap'
+                    }).addTo(map);
+
+                    map.on('click', async function(e) {
+                        placeMarker(e.latlng.lat, e.latlng.lng);
+                    });
+                } else {
+                    map.invalidateSize();
+                }
+
+                const existing = coords[field];
+                if (existing) {
+                    map.setView([existing.lat, existing.lng], 13);
+                    placeMarker(existing.lat, existing.lng, true);
+                }
+            }, 150);
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapModal').classList.add('hidden');
+        }
+
+        async function placeMarker(lat, lng, skipReverse = false) {
+            if (marker) {
+                marker.setLatLng([lat, lng]);
+            } else {
+                marker = L.marker([lat, lng]).addTo(map);
+            }
+            tempLatLng = { lat, lng };
+            if (skipReverse) return;
+
+            const preview = document.getElementById('selectedAddressPreview');
+            preview.textContent = 'Finding address...';
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`);
+                const data = await res.json();
+                tempAddress = data.display_name ? data.display_name.split(',').slice(0, 3).join(',') : `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                preview.textContent = `Selected: ${tempAddress}`;
+            } catch {
+                tempAddress = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+                preview.textContent = `Selected: ${tempAddress}`;
+            }
+        }
+
+        async function searchMapLocation() {
+            const q = document.getElementById('mapSearchInput').value.trim();
+            if (!q) return;
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ', Sri Lanka')}&limit=1`);
+                const data = await res.json();
+                if (data && data.length > 0) {
+                    const lat = parseFloat(data[0].lat);
+                    const lng = parseFloat(data[0].lon);
+                    map.setView([lat, lng], 14);
+                    await placeMarker(lat, lng);
+                } else {
+                    alert('Location not found. Try a nearby town name.');
+                }
+            } catch {
+                alert('Unable to search right now. Please click directly on the map.');
+            }
+        }
+
+        async function confirmMapLocation() {
+            if (!tempLatLng) {
+                alert('Please click on the map to pin a location first.');
+                return;
+            }
+            coords[activeMapField] = tempLatLng;
+            document.getElementById(activeMapField).value = tempAddress || `${tempLatLng.lat.toFixed(4)}, ${tempLatLng.lng.toFixed(4)}`;
+            closeMapModal();
+            await updateRouteDistance();
+        }
+
+        // ==================== DISTANCE & FARE ESTIMATION ====================
+        async function updateRouteDistance() {
+            if (!coords.pickup || !coords.dropoff) return;
+            const box = document.getElementById('estimateBox');
+            box.className = "rounded-xl p-3.5 border bg-slate-50 border-slate-200 text-xs text-slate-600";
+            box.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-1.5"></i> Calculating road distance...`;
+            box.classList.remove('hidden');
+
+            try {
+                const url = `https://router.project-osrm.org/route/v1/driving/${coords.pickup.lng},${coords.pickup.lat};${coords.dropoff.lng},${coords.dropoff.lat}?overview=false`;
+                const res = await fetch(url);
+                const data = await res.json();
+                if (data.routes && data.routes.length > 0) {
+                    currentDistanceKm = data.routes[0].distance / 1000;
+                } else {
+                    currentDistanceKm = null;
+                }
+            } catch {
+                currentDistanceKm = null;
+            }
+            calculateEstimate();
+        }
+
+        function calculateEstimate() {
+            const box = document.getElementById('estimateBox');
+            const vehicle = document.getElementById('vehicle').value;
+            const rateObj = RATES[vehicle];
+
+            if (!currentDistanceKm) {
+                if (rateObj) {
+                    const rate = rateObj[tripType];
+                    box.className = "rounded-xl p-3 border bg-amber-50 border-amber-200 text-xs text-amber-800";
+                    box.innerHTML = `<i class="fa-solid fa-circle-info mr-1"></i> Rate: <strong>Rs. ${rate}/km</strong> (${tripType === 'oneway' ? 'One Way' : 'Round Trip'}). Pin both locations on the map (<i class="fa-solid fa-map-location-dot"></i>) for instant fare estimate.`;
+                    box.classList.remove('hidden');
+                } else {
+                    box.className = "rounded-xl p-3 border bg-slate-100 border-slate-200 text-xs text-slate-600";
+                    box.innerHTML = `<i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i> For <strong>${vehicle}</strong>, get your exact rate instantly via WhatsApp.`;
+                    box.classList.remove('hidden');
+                }
+                currentEstimateText = '';
+                return;
+            }
+
+            if (rateObj) {
+                const rate = rateObj[tripType];
+                const totalDistance = tripType === 'roundtrip' ? currentDistanceKm * 2 : currentDistanceKm;
+                const estimatedFare = Math.round(totalDistance * rate);
+                currentEstimateText = `Rs. ${estimatedFare.toLocaleString()} (${totalDistance.toFixed(1)} km @ Rs.${rate}/km)`;
+
+                box.className = "rounded-xl p-3.5 border bg-emerald-50 border-emerald-200 text-emerald-900";
+                box.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-700">${tripType === 'oneway' ? 'One Way' : 'Round Trip'} Estimate</div>
+                            <div class="text-xs text-emerald-800 mt-0.5">Distance: <strong>${totalDistance.toFixed(1)} km</strong> (Rs. ${rate}/km)</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg sm:text-xl font-extrabold text-emerald-700">Rs. ${estimatedFare.toLocaleString()}</div>
+                            <div class="text-[10px] text-emerald-600">*Approximate fare</div>
+                        </div>
+                    </div>
+                `;
+                box.classList.remove('hidden');
+            } else {
+                const totalDistance = tripType === 'roundtrip' ? currentDistanceKm * 2 : currentDistanceKm;
+                currentEstimateText = `Distance: ${totalDistance.toFixed(1)} km (Quote via WhatsApp)`;
+                box.className = "rounded-xl p-3 border bg-slate-100 border-slate-200 text-xs text-slate-700";
+                box.innerHTML = `<i class="fa-solid fa-route text-taxi-600 mr-1"></i> Est. Distance: <strong>${totalDistance.toFixed(1)} km</strong>. Please submit to get the exact rate for <strong>${vehicle}</strong> via WhatsApp.`;
+                box.classList.remove('hidden');
+            }
+        }
+
+        // ==================== WHATSAPP SUBMISSION ====================
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
             e.preventDefault();
             const pickup = document.getElementById('pickup').value.trim();
@@ -508,21 +773,30 @@
             const vehicle = document.getElementById('vehicle').value;
             const passengers = document.getElementById('passengers').value;
             const phone = document.getElementById('phone').value.trim();
+            const notes = document.getElementById('notes').value.trim();
+            const tripLabel = tripType === 'oneway' ? 'One Way (එක් දිශාවකට)' : 'Round Trip (ගොස් නැවත පැමිණීම)';
 
-            const message = [
+            const lines = [
                 "*New Booking Request - Multi Trust Taxi*",
                 "",
+                `*Trip Type:* ${tripLabel}`,
                 `*Pick-up:* ${pickup}`,
                 `*Drop-off:* ${dropoff}`,
                 `*Date & Time:* ${formattedDatetime}`,
                 `*Vehicle:* ${vehicle}`,
                 `*Passengers:* ${passengers}`,
-                `*Phone:* ${phone}`,
-                "",
-                "Please confirm availability & rate."
-            ].join("\n");
+                `*Phone:* ${phone}`
+            ];
 
-            const whatsappUrl = `https://wa.me/94765994747?text=${encodeURIComponent(message)}`;
+            if (currentEstimateText) {
+                lines.push(`*Estimated Fare:* ${currentEstimateText}`);
+            }
+            if (notes) {
+                lines.push(`*Additional Note:* ${notes}`);
+            }
+            lines.push("", "Please confirm availability & final rate.");
+
+            const whatsappUrl = `https://wa.me/94765994747?text=${encodeURIComponent(lines.join("\n"))}`;
             window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         });
     </script>
