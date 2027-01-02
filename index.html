@@ -763,6 +763,43 @@
             }
         }
 
+        // ==================== GOOGLE MAPS LINK HELPERS ====================
+        function buildMapsLink(point, fallbackText) {
+            if (point && typeof point.lat === 'number' && typeof point.lng === 'number') {
+                return `https://www.google.com/maps?q=${point.lat.toFixed(6)},${point.lng.toFixed(6)}`;
+            }
+            if (fallbackText) {
+                return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fallbackText + ', Sri Lanka')}`;
+            }
+            return null;
+        }
+
+        function buildRouteMapsLink(originPoint, originText, destPoint, destText) {
+            const origin = (originPoint && typeof originPoint.lat === 'number' && typeof originPoint.lng === 'number')
+                ? `${originPoint.lat.toFixed(6)},${originPoint.lng.toFixed(6)}`
+                : (originText ? `${originText}, Sri Lanka` : null);
+
+            const destination = (destPoint && typeof destPoint.lat === 'number' && typeof destPoint.lng === 'number')
+                ? `${destPoint.lat.toFixed(6)},${destPoint.lng.toFixed(6)}`
+                : (destText ? `${destText}, Sri Lanka` : null);
+
+            if (!origin || !destination) return null;
+
+            return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+        }
+
+        // Reset stale map coordinates when inputs are edited manually
+        document.getElementById('pickup').addEventListener('input', () => {
+            coords.pickup = null;
+            currentDistanceKm = null;
+            calculateEstimate();
+        });
+        document.getElementById('dropoff').addEventListener('input', () => {
+            coords.dropoff = null;
+            currentDistanceKm = null;
+            calculateEstimate();
+        });
+
         // ==================== WHATSAPP SUBMISSION ====================
         document.getElementById('bookingForm').addEventListener('submit', function(e) {
             e.preventDefault();
@@ -776,17 +813,37 @@
             const notes = document.getElementById('notes').value.trim();
             const tripLabel = tripType === 'oneway' ? 'One Way (එක් දිශාවකට)' : 'Round Trip (ගොස් නැවත පැමිණීම)';
 
+            const pickupMapLink = buildMapsLink(coords.pickup, pickup);
+            const dropoffMapLink = buildMapsLink(coords.dropoff, dropoff);
+            const routeMapLink = buildRouteMapsLink(coords.pickup, pickup, coords.dropoff, dropoff);
+
             const lines = [
                 "*New Booking Request - Multi Trust Taxi*",
                 "",
                 `*Trip Type:* ${tripLabel}`,
-                `*Pick-up:* ${pickup}`,
-                `*Drop-off:* ${dropoff}`,
+                `*Pick-up:* ${pickup}`
+            ];
+
+            if (pickupMapLink) {
+                lines.push(`*Pick-up Map:* ${pickupMapLink}`);
+            }
+
+            lines.push(`*Drop-off:* ${dropoff}`);
+
+            if (dropoffMapLink) {
+                lines.push(`*Drop-off Map:* ${dropoffMapLink}`);
+            }
+
+            if (routeMapLink) {
+                lines.push(`*Route Map:* ${routeMapLink}`);
+            }
+
+            lines.push(
                 `*Date & Time:* ${formattedDatetime}`,
                 `*Vehicle:* ${vehicle}`,
                 `*Passengers:* ${passengers}`,
                 `*Phone:* ${phone}`
-            ];
+            );
 
             if (currentEstimateText) {
                 lines.push(`*Estimated Fare:* ${currentEstimateText}`);
